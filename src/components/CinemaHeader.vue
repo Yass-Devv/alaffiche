@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue';
+import { RouterLink } from 'vue-router';
 
 // variables reactif du noms qui change en fonction du prénom
 const firstName = ref('Yassin');
@@ -15,8 +16,8 @@ const fullCinemaName = computed(() => `nom du cinema : ${cinemaName.value} et le
       <h1 class="cinema-header__title">{{ fullCinemaName }}</h1>
       <nav class="nav">
         <RouterLink to="/">Accueil</RouterLink>
+        <RouterLink to="/acces">Accès au cinéma</RouterLink>
       </nav>
     </div>
   </header>
 </template>
-

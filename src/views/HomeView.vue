@@ -5,7 +5,7 @@ import FilmCard from '@/components/FilmCard.vue'
 
 <template>
   <main class="container page">
-    <section class="film-grid">
+    <section class="film-list">
       <FilmCard
         v-for="film in films"
         :key="film.id"

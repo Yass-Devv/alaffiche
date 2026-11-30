@@ -9,7 +9,7 @@ const selectionStore = useSelectionStore()
   <div>
     <h1>Ma sélection</h1>
 
-    <div v-if="selectionStore.selectedFilms.length > 0" class="films">
+    <div v-if="selectionStore.selectedFilms.length > 0" class="film-list">
       <FilmCard
         v-for="film in selectionStore.selectedFilms"
         :key="film.id"

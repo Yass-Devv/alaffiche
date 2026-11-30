@@ -2,14 +2,29 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { films } from '@/assets/arena-lapraille.js'
+import { useSelectionStore } from '@/stores/selection.js'
 
 // Récupère l'accès à l'URL active
 const route = useRoute()
+const selectionStore = useSelectionStore()
 
 // Recherche le film correspondant à l'id présent dans l'URL
 const film = computed(() => {
   return films.find((item) => String(item.id) === String(route.params.id))
 })
+
+// Vérifie si le film est déjà dans la sélection
+const estSelectionne = computed(() => {
+  return film.value && selectionStore.selectedFilms.some((f) => f.id === film.value.id)
+})
+
+function basculerSelection() {
+  if (estSelectionne.value) {
+    selectionStore.removeFilm(film.value.id)
+  } else {
+    selectionStore.addFilm(film.value)
+  }
+}
 </script>
 
 <template>
@@ -24,6 +39,15 @@ const film = computed(() => {
 
       <div class="film-detail__content">
         <h1>{{ film.titre }}</h1>
+
+        <button
+          type="button"
+          class="btn"
+          :class="estSelectionne ? 'btn-outline' : 'btn-primary'"
+          @click="basculerSelection"
+        >
+          {{ estSelectionne ? 'Retirer de ma sélection' : 'Ajouter à ma sélection' }}
+        </button>
 
         <p v-if="film.titreOriginal" class="film-card__original">
           {{ film.titreOriginal }}

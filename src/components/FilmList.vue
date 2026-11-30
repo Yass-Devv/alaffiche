@@ -34,7 +34,7 @@ const filmsFiltres = computed(() => {
 <template>
   <div>
     <!-- Champ de filtre -->
-    <div class="filter-bar">
+    <div class="filter">
       <input
         v-model="recherche"
         type="search"

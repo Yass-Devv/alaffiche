@@ -1,11 +1,9 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-
-// Import du fichier CSS pour appliquer les styles du cinéma
-import './assets/cinema.css'
-
 import App from './App.vue'
 import router from './router'
+
+import './assets/cinema.css'
 
 const app = createApp(App)
 

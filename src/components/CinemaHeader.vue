@@ -17,6 +17,7 @@ const fullCinemaName = computed(() => `nom du cinema : ${cinemaName.value} et le
       <nav class="nav">
         <RouterLink to="/">Accueil</RouterLink>
         <RouterLink to="/acces">Accès au cinéma</RouterLink>
+        <RouterLink to="/selection">Sélection</RouterLink>
       </nav>
     </div>
   </header>
